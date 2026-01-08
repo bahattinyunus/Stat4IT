@@ -1,93 +1,93 @@
-# 🎲 Masterclass: Probability Theory & Site Reliability Engineering (SRE)
+# 🎲 Masterclass: Olasılık Teorisi & Site Güvenilirlik Mühendisliği (SRE)
 
-> "Hope is not a strategy. Probability is."
+> "Umut bir strateji değildir. Olasılık öyledir."
 
-In IT Architecture, Probability Theory is not abstract; it is the physics of reliability. It allows us to calculate the seemingly incalculable: When will the server fail? How likely is a data collision? significant is this traffic spike?
+BT Mimarisinde, Olasılık Teorisi soyut değildir; güvenilirliğin fiziğidir. Görünüşte hesaplanamaz olanı hesaplamamızı sağlar: Sunucu ne zaman çökecek? Veri çarpışması (collision) ne kadar olası? Bu trafik ani artışı ne kadar önemli?
 
 ---
 
-## 1. Key Probability Distributions in IT
+## 1. BT'de Temel Olasılık Dağılımları
 
-### The Poisson Distribution
-This enables us to model the flow of events.
+### Poisson Dağılımı
+Bu, olayların akışını modellememizi sağlar.
 
-$$ P(k \text{ events in interval } t) = \frac{\lambda^k e^{-\lambda}}{k!} $$
+$$ P(\text{t aralığında k olay}) = \frac{\lambda^k e^{-\lambda}}{k!} $$
 
-*   **Engineering Context:** **Traffic Arrival Rates**.
-*   **Scenario:** Your server averages 100 Requests Per Second (RPS) ($\lambda = 100$).
-*   **Application:** You can mathematically calculate the probability of a sudden spike to 150 RPS. If the probability is significant (e.g., > 1%), you must provision extra capacity to handle it. If it's infinitesimal, you might accept the risk.
+*   **Mühendislik Bağlamı:** **Trafik Varış Oranları**.
+*   **Senaryo:** Sunucunuz ortalama 100 İstek/Saniye (RPS) alıyor ($\lambda = 100$).
+*   **Uygulama:** 150 RPS'ye ani bir artış olasılığını matematiksel olarak hesaplayabilirsiniz. Olasılık önemliyse (örn. > %1), bunu karşılamak için ekstra kapasite sağlamalısınız. Çok küçükse, riski kabul edebilirsiniz.
 
-### The Exponential Distribution
-This models the time *between* events in a Poisson process.
+### Üstel Dağılım (Exponential Distribution)
+Bu, bir Poisson sürecindeki olaylar *arasındaki* süreyi modeller.
 
 $$ f(x) = \lambda e^{-\lambda x} $$
 
-*   **Engineering Context:** **Failure Modeling**.
-*   **Scenario:** Predicting the time until the next hard drive failure or service crash.
-*   **Memorylessness:** An intriguing property of the Exponential distribution is that it is "memoryless". A hard drive that has survived 5 years isn't necessarily "due" to fail immediately in this model (though in reality, hardware wear-out follows a Weibull distribution). For software bugs, however, exponential is a great approximation.
+*   **Mühendislik Bağlamı:** **Arıza Modelleme**.
+*   **Senaryo:** Bir sonraki sabit disk arızasına veya servis çökmesine kadar geçecek süreyi tahmin etme.
+*   **Hafızasızlık:** Üstel dağılımın ilginç bir özelliği "hafızasız" olmasıdır. 5 yıl dayanmış bir sabit diskin bu modelde hemen bozulması "gerektiği" anlamına gelmez (gerçekte donanım aşınması Weibull dağılımını izlese de). Yazılım hataları (buglar) için üstel dağılım harika bir yaklaşımdır.
 
 ---
 
-## 2. Reliability Mathematics (The Science of "Nines")
+## 2. Güvenilirlik Matematiği ("Dokuzların" Bilimi)
 
-Reliability is the probability that a system performs its required function for a specific time period.
+Güvenilirlik, bir sistemin belirli bir süre boyunca gerekli işlevini yerine getirme olasılığıdır.
 
-### Core Metrics
+### Temel Metrikler
 
-#### MTTF (Mean Time To Failure)
-The expected lifespan of a non-repairable component (or time to next failure for repairable ones).
-> **Goal:** Maximize MTTF.
+#### MTTF (Mean Time To Failure - Arızalar Arası Ortalama Süre)
+Onarılamayan bir bileşenin beklenen ömrü (veya onarılabilir olanlar için bir sonraki arızaya kadar geçen süre).
+> **Hedef:** MTTF'yi en üst düzeye çıkarın.
 
-#### MTTR (Mean Time To Recovery)
-The average time required to repair a failed component. This includes detection time, diagnosis time, and fix time.
-> **Goal:** Minimize MTTR. (Automation is key here).
+#### MTTR (Mean Time To Recovery - Onarım İçin Ortalama Süre)
+Arızalı bir bileşeni onarmak için gereken ortalama süre. Bu, tespit süresini, teşhis süresini ve düzeltme süresini içerir.
+> **Hedef:** MTTR'yi en aza indirin. (Otomasyon burada anahtardır).
 
-### Calculating Availability (Uptime)
+### Erişilebilirliği (Uptime) Hesaplama
 
-Availability ($A$) is the proportion of time a system is in a functioning condition.
+Erişilebilirlik ($A$), bir sistemin çalışır durumda olduğu sürenin oranıdır.
 
 $$ A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} $$
 
-| Availability | Downtime per Year | Downtime per Month | Rating |
+| Erişilebilirlik | Yıllık Kesinti Süresi | Aylık Kesinti Süresi | Derecelendirme |
 | :--- | :--- | :--- | :--- |
-| **99.0%** (Two Nines) | 3.65 days | 7.31 hours | Mediocre |
-| **99.9%** (Three Nines) | 8.76 hours | 43.8 minutes | Standard |
-| **99.99%** (Four Nines) | 52.6 minutes | 4.38 minutes | High Performance |
-| **99.999%** (Five Nines) | 5.26 minutes | 26 seconds | Critical (Telco/Financial) |
+| **%99.0** (İki Dokuz) | 3.65 gün | 7.31 saat | Vasat |
+| **%99.9** (Üç Dokuz) | 8.76 saat | 43.8 dakika | Standart |
+| **%99.99** (Dört Dokuz) | 52.6 dakika | 4.38 dakika | Yüksek Performans |
+| **%99.999** (Beş Dokuz) | 5.26 dakika | 26 saniye | Kritik (Telco/Finans) |
 
 ---
 
-## 3. Redundancy & Failure Probability
+## 3. Yedeklilik & Arıza Olasılığı
 
-A single server has a probability of failure ($P_f$). To increase reliability, we do not just buy a "better" server; we add redundancy.
+Tek bir sunucunun belirli bir arıza olasılığı ($P_f$) vardır. Güvenilirliği artırmak için sadece "daha iyi" bir sunucu satın almayız; yedeklilik (redundancy) ekleriz.
 
-### The Mathematics of Parallel Systems
-If you have 2 servers, the system is down only if **BOTH** servers fail simultaneously.
+### Paralel Sistemlerin Matematiği
+2 sunucunuz varsa, sistem yalnızca **HER İKİ** sunucu da aynı anda çökerse devre dışı kalır.
 
-$$ P(\text{System Down}) = P(\text{Server 1 Fails}) \times P(\text{Server 2 Fails}) $$
+$$ P(\text{Sistem Çökük}) = P(\text{Sunucu 1 Çöktü}) \times P(\text{Sunucu 2 Çöktü}) $$
 
-*   **Scenario:** You have a server with 99% availability ($P_f = 0.01$).
-*   **Single Server Availability:** 99%.
-*   **Two Servers (Redundant) Availability:**
-    *   Probability of both failing: $0.01 \times 0.01 = 0.0001$.
-    *   System Availability: $1 - 0.0001 = 0.9999$ (**99.99%**).
+*   **Senaryo:** %99 erişilebilirliğe sahip bir sunucunuz var ($P_f = 0.01$).
+*   **Tek Sunucu Erişilebilirliği:** %99.
+*   **İki Sunucu (Yedekli) Erişilebilirliği:**
+    *   İkisinin de çökme olasılığı: $0.01 \times 0.01 = 0.0001$.
+    *   Sistem Erişilebilirliği: $1 - 0.0001 = 0.9999$ (**%99.99**).
 
-> **Architectural Insight:** By simply adding a second commodity server, you shifted from "Three Days of Downtime" to "52 Minutes of Downtime" per year. This is the power of N+1 architecture.
+> **Mimari İçgörü:** Sadece ikinci bir emtia sunucusu ekleyerek, yılda "Üç Günlük Kesinti Süresinden" "52 Dakikalık Kesinti Süresine" geçiş yaptınız. N+1 mimarisinin gücü budur.
 
 ---
 
-## 4. Error Budgets: The Financial Model of Engineering
+## 4. Hata Bütçeleri: Mühendisliğin Finansal Modeli
 
-Google's SRE philosophy treats Reliability as a currency.
+Google'ın SRE felsefesi, Güvenilirliği bir para birimi olarak ele alır.
 
-*   **The Constraint:** 100% reliability is impossible and infinitely expensive.
-*   **The Goal:** Define an acceptable failure rate (e.g., 99.9%).
-*   ** The Budget:** The remaining 0.1% is your **Error Budget**.
+*   **Kısıt:** %100 güvenilirlik imkansızdır ve sonsuz derecede pahalıdır.
+*   **Hedef:** Kabul edilebilir bir başarısızlık oranı tanımlayın (örneğin, %99.9).
+*   **Bütçe:** Kalan %0.1 sizin **Hata Bütçenizdir**.
 
-$$ \text{Error Budget} = 1 - \text{SLO} $$
+$$ \text{Hata Bütçesi} = 1 - \text{SLO} $$
 
-### Managing the Budget
-1.  **Innovation Phase:** As long as you have error budget remaining (e.g., uptime is 99.95%), you can push risky features, perform dark launches, and experiment.
-2.  **Stability Phase:** If you burn through your budget (e.g., uptime drops to 99.8%), you **HALT** all feature deployments. The entire engineering team pivots to fixing technical debt and stability until the budget replenishes.
+### Bütçeyi Yönetmek
+1.  **İnovasyon Aşaması:** Hata bütçeniz kaldığı sürece (örneğin, çalışma süresi %99.95), riskli özellikleri zorlayabilir, "dark launch"lar yapabilir ve deneyebilirsiniz.
+2.  **İstikrar Aşaması:** Bütçenizi tüketirseniz (örneğin, çalışma süresi %99.8'e düşerse), tüm özellik dağıtımlarını **DURDURURSUNUZ**. Tüm mühendislik ekibi, bütçe yenilenene kadar teknik borcu ve istikrarı düzeltmeye odaklanır.
 
-This aligns incentives: Developers want to ship (so they write stable code to keep the budget full), and Ops want stability (and the budget enforces it).
+Bu, teşvikleri hizalar: Geliştiriciler (feature shipping) yeni özellikler göndermek ister (bu yüzden bütçeyi dolu tutmak için kararlı kod yazarlar) ve Operasyon ekipleri istikrar ister (ve bütçe bunu zorunlu kılar).

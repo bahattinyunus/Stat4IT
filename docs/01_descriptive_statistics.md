@@ -1,87 +1,87 @@
-# 📊 Masterclass: Descriptive Statistics for IT Engineering
+# 📊 Masterclass: BT Mühendisliği için Tanımlayıcı İstatistikler
 
-> "If you can't measure it, you can't improve it." — Peter Drucker
+> "Ölçemediğiniz şeyi iyileştiremezsiniz." — Peter Drucker
 
-Descriptive statistics form the bedrock of **System Observability**. In the chaotic world of distributed systems, we are bombarded with millions of data points—logs, metrics, traces. Descriptive statistics allow us to compress this noise into a signal, giving us the clarity needed to make critical engineering decisions.
+Tanımlayıcı istatistikler, **Sistem Gözlemlenebilirliğinin (System Observability)** temelini oluşturur. Dağıtık sistemlerin kaotik dünyasında, milyonlarca veri noktasıyla—loglar, metrikler, izler (traces)—bombardımanına tutuluyoruz. Tanımlayıcı istatistikler, bu gürültüyü bir sinyale sıkıştırmamızı sağlayarak kritik mühendislik kararları almak için gereken netliği bize verir.
 
 ---
 
-## 1. Measures of Central Tendency: The "Typical" State
+## 1. Merkezi Eğilim Ölçüleri: "Tipik" Durum
 
-Central tendency metrics attempt to describe the "center" of a data distribution. However, in IT, the "center" can be deceptive.
+Merkezi eğilim metrikleri, bir veri dağılımının "merkezini" tanımlamaya çalışır. Ancak BT'de "merkez" yanıltıcı olabilir.
 
-### The Arithmetic Mean (Average)
-The most common, yet often the most dangerous metric in IT.
+### Aritmetik Ortalama (Mean)
+En yaygın, ancak BT'de genellikle en tehlikeli metriktir.
 
 $$ \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i $$
 
-*   **Engineering Context:** Often used for "Average Response Time" or "Average CPU Usage".
-*   **The Trap:** Averages hide outliers. If 99 requests take 1ms and 1 request takes 10,000ms (10s), the average is ~101ms. The dashboard looks green (101ms is fine), but one user is extremely angry.
-*   **Guidance:** Use the mean only for uniformly distributed data (e.g., memory usage of identical containers). **Never** use it for latency alone.
+*   **Mühendislik Bağlamı:** Genellikle "Ortalama Yanıt Süresi" veya "Ortalama CPU Kullanımı" için kullanılır.
+*   **Tuzak:** Ortalamalar aykırı değerleri (outliers) gizler. 99 istek 1ms sürerse ve 1 istek 10.000ms (10sn) sürerse, ortalama ~101ms olur. Gösterge paneli yeşil görünür (101ms iyidir), ancak bir kullanıcı son derece kızgındır.
+*   **Rehberlik:** Ortalamayı yalnızca düzgün dağılmış veriler için kullanın (örneğin, aynı konteynerlerin bellek kullanımı). Gecikme süresi (latency) için **asla** tek başına kullanmayın.
 
-### The Median (50th Percentile)
-The value separating the higher half from the lower half of data samples.
+### Medyan (50. Yüzdelik Dilim)
+Veri örneklerinin üst yarısını alt yarısından ayıran değer.
 
-*   **Engineering Context:** Represents the "Typical User Experience".
-*   **Robustness:** Unlike the mean, the median is resistant to outliers. In the example above (99 @ 1ms, 1 @ 10s), the median is still 1ms. This accurately reflects that *most* users are fine, but it completely hides the one user who failed.
-*   **Guidance:** Use the Median to understand the baseline performance of your system.
+*   **Mühendislik Bağlamı:** "Tipik Kullanıcı Deneyimini" temsil eder.
+*   **Sağlamlık:** Ortalamanın aksine, medyan aykırı değerlere karşı dirençlidir. Yukarıdaki örnekte (99 @ 1ms, 1 @ 10sn), medyan hala 1ms'dir. Bu, çoğu kullanıcının iyi durumda olduğunu doğru bir şekilde yansıtırken, başarısız olan o tek kullanıcıyı tamamen gizler.
+*   **Rehberlik:** Sisteminizin temel performansını (baseline) anlamak için Medyanı kullanın.
 
-### The Mode
-The value that appears most frequently.
+### Mod (Tepe Değer)
+En sık görülen değer.
 
-*   **Engineering Context:** Critical for categorical analysis.
-    *   **HTTP Status Codes:** Mode should be `200 OK`. If the Mode shifts to `500 Internal Server Error`, you have an outage.
-    *   **Log Patterns:** What is the most common error message in your logs today?
+*   **Mühendislik Bağlamı:** Kategorik analizler için kritiktir.
+    *   **HTTP Durum Kodları:** Mod `200 OK` olmalıdır. Mod `500 Internal Server Error`'a kayarsa, bir kesintiniz var demektir.
+    *   **Log Desenleri:** Bugün loglarınızdaki en yaygın hata mesajı nedir?
 
 ---
 
-## 2. Measures of Dispersion: Quantifying Chaos
+## 2. Dağılım Ölçüleri: Kaosu Sayısallaştırma
 
-Knowing the center is not enough. You must know how "stable" or "jittery" your system is. This is Dispersion.
+Merkezi bilmek yeterli değildir. Sisteminizin ne kadar "kararlı" veya "titrek" (jittery) olduğunu bilmelisiniz. Bu Dağılımdır.
 
-### Range
-The difference between the maximum and minimum values.
+### Aralık (Range)
+Maksimum ve minimum değerler arasındaki fark.
 
 $$ Range = Max(x) - Min(x) $$
 
-*   **Engineering Context:** Latency Range. If your fastest request is 10ms and your slowest is 30s, your range is massive. This indicates high instability and poor quality of service (QoS).
+*   **Mühendislik Bağlamı:** Gecikme Aralığı. En hızlı isteğiniz 10ms ve en yavaşınız 30sn ise, aralığınız çok büyüktür. Bu, yüksek kararsızlık ve kötü hizmet kalitesi (QoS) olduğunu gösterir.
 
-### Variance ($s^2$) & Standard Deviation ($s$)
-These measure how spread out the numbers are.
+### Varyans ($s^2$) & Standart Sapma ($s$)
+Bunlar sayıların ne kadar yayıldığını ölçer.
 
 $$ s = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2} $$
 
-*   **Engineering Context:** **Load Balancing Consistency**.
-    *   **Low Standard Deviation:** All servers are responding in roughly the same time (e.g., 100ms ± 5ms). The system is **Predictable**.
-    *   **High Standard Deviation:** Responses vary wildly (e.g., 100ms ± 500ms). The system is **Unpredictable** (Jittery).
-*   **Guidance:** In High-Frequency Trading (HFT) or Real-Time systems, minimizing Standard Deviation is often more important than minimizing the Mean.
+*   **Mühendislik Bağlamı:** **Yük Dengeleme Tutarlılığı**.
+    *   **Düşük Standart Sapma:** Tüm sunucular kabaca aynı sürede yanıt veriyor (örn. 100ms ± 5ms). Sistem **Öngörülebilir**.
+    *   **Yüksek Standart Sapma:** Yanıtlar çılgınca değişiyor (örn. 100ms ± 500ms). Sistem **Öngörülemez** (Titrek).
+*   **Rehberlik:** Yüksek Frekanslı Ticarette (HFT) veya Gerçek Zamanlı sistemlerde, Standart Sapmayı en aza indirmek genellikle Ortalamayı en aza indirmekten daha önemlidir.
 
 ---
 
-## 3. Percentile Engineering: The Gold Standard for SLOs
+## 3. Yüzdelik (Percentile) Mühendisliği: SLO'lar için Altın Standart
 
-In modern Site Reliability Engineering (SRE), we stop looking at Averages and start managing **Percentiles**.
+Modern Site Güvenilirlik Mühendisliğinde (SRE), Ortalamalara bakmayı bırakıp **Yüzdelikleri** yönetmeye başlarız.
 
-### Understanding the Tail (The Long Tail)
-In any distributed system, a small number of requests will always be slow due to Garbage Collection (GC) pauses, network retransmits, or "Cold Starts". These form the "Tail" of the distribution.
+### Kuyruğu Anlamak (Uzun Kuyruk / Long Tail)
+Herhangi bir dağıtık sistemde, Garbage Collection (GC) duraklamaları, ağ yeniden gönderimleri veya "Soğuk Başlangıçlar" (Cold Starts) nedeniyle az sayıda istek her zaman yavaş olacaktır. Bunlar dağılımın "Kuyruğunu" oluşturur.
 
-### Key Percentiles
-*   **p50 (Median):** The outcome for 50% of users.
-*   **p90:** The outcome for the slowest 10% of users.
-*   **p99 (The Standard):** The outcome for the slowest 1% of users. This is often the threshold for **Service Level Agreements (SLAs)**.
-    *   *Example:* "Our API guarantees that 99% of requests will be served in under 200ms."
-*   **p99.9 (The Edge Case):** The outcome for the slowest 0.1% (1 in 1000). In a system doing 1 million RPS, this represents 1,000 angry users per second.
+### Anahtar Yüzdelikler
+*   **p50 (Medyan):** Kullanıcıların %50'si için sonuç.
+*   **p90:** En yavaş %10'luk kullanıcı dilimi için sonuç.
+*   **p99 (Standart):** En yavaş %1'lik kullanıcı dilimi için sonuç. Bu genellikle **Hizmet Düzeyi Anlaşmaları (SLA'lar)** için eşik değerdir.
+    *   *Örnek:* "API'miz, isteklerin %99'unun 200ms'nin altında sunulacağını garanti eder."
+*   **p99.9 (Kenar Durum):** En yavaş %0.1 (1000'de 1) için sonuç. Saniyede 1 milyon istek (RPS) alan bir sistemde, bu saniyede 1.000 kızgın kullanıcı demektir.
 
-### Case Study: The "Microburst" Outage
-> **Scenario:** A payment gateway shows an Average Latency of 50ms (Excellent). Yet, support tickets are flooding in claiming timeouts.
-> **Analysis:** Engineers switch the dashboard to view **p99 Latency**. Suddenly, they see spikes to 5,000ms every minute.
-> **Root Cause:** A scheduled background job was locking the database for a few milliseconds periodically. The Average smoothed this out, but p99 exposed it immediately.
-> **Lesson:** Averages lie; Percentiles tell the truth.
+### Vaka Çalışması: "Mikro-Patlama" (Microburst) Kesintisi
+> **Senaryo:** Bir ödeme ağ geçidi 50ms (Mükemmel) Ortalama Gecikme gösteriyor. Ancak, destek biletleri zaman aşımı şikayetleriyle dolup taşıyor.
+> **Analiz:** Mühendisler gösterge panelini **p99 Gecikme** gösterecek şekilde değiştirir. Aniden, her dakika 5.000ms'ye çıkan ani artışlar görürler.
+> **Kök Neden:** Zamanlanmış bir arka plan işi, veritabanını periyodik olarak birkaç milisaniyeliğine kilitliyordu. Ortalama bunu yumuşattı, ancak p99 hemen açığa çıkardı.
+> **Ders:** Ortalamalar yalan söyler; Yüzdelikler gerçeği söyler.
 
 ---
 
-## 4. Visualizing System Health
+## 4. Sistem Sağlığını Görselleştirme
 
-*   **Histograms:** The single most useful chart. It shows the frequency distribution of latencies. Look for "Bi-modal" distributions (two humps), which usually indicate two distinct behaviors (e.g., Cache Hit vs. Cache Miss).
-*   **Box & Whisker Plots:** Excellent for showing specific quartiles (Q1, Median, Q3) and clearly identifying outliers as dots outside the "whiskers".
-*   **Heatmaps:** A 3D view (Time x Latency x Count) that helps visualize latency bands over time interactively.
+*   **Histogramlar:** En kullanışlı tek grafik. Gecikme sürelerinin frekans dağılımını gösterir. İki farklı davranışı (örn. Önbellek İsabeti vs. Önbellek Iskalaması) gösteren "Çift modlu" (bi-modal) dağılımları (iki kambur) arayın.
+*   **Kutu ve Bıyık Grafikleri (Box & Whisker):** Belirli çeyrekleri (Q1, Medyan, Q3) göstermek ve "bıyıkların" dışındaki noktalar olarak aykırı değerleri net bir şekilde tanımlamak için mükemmeldir.
+*   **Isı Haritaları (Heatmaps):** Gecikme bantlarını zaman içinde etkileşimli olarak görselleştirmeye yardımcı olan 3 boyutlu bir görünüm (Zaman x Gecikme x Sayı).

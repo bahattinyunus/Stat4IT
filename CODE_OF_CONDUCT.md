@@ -1,42 +1,42 @@
-# Contributor Covenant Code of Conduct
+# Katılımcı Sözleşmesi Davranış Kuralları
 
-## Our Pledge
+## Taahhüdümüz
 
-In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+Açık ve davetkar bir ortam oluşturma adına; katkıda bulunanlar ve bakımcılar olarak projemize ve topluluğumuza katılımı, yaş, beden ölçüsü, engellilik, etnik köken, cinsiyet kimliği ve ifadesi, deneyim seviyesi, milliyet, kişisel görünüm, ırk, din veya cinsel kimlik ve yönelimden bağımsız olarak herkes için tacizden arındırılmış bir deneyim haline getirmeyi taahhüt ediyoruz.
 
-## Our Standards
+## Standartlarımız
 
-Examples of behavior that contributes to creating a positive environment include:
+Olumlu bir ortam yaratmaya katkıda bulunan davranış örnekleri şunları içerir:
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+*   Davetkar ve kapsayıcı bir dil kullanmak
+*   Farklı bakış açılarına ve deneyimlere saygı duymak
+*   Yapıcı eleştirileri nezaketle kabul etmek
+*   Topluluk için en iyi olana odaklanmak
+*   Diğer topluluk üyelerine empati göstermek
 
-Examples of unacceptable behavior by participants include:
+Katılımcılar tarafından sergilenen kabul edilemez davranış örnekleri şunları içerir:
 
-* The use of sexualized language or imagery and unwelcome sexual attention or advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a professional setting
+*   Cinselleştirilmiş dil veya görüntüler kullanmak ve istenmeyen cinsel ilgi veya yakınlaşmalar
+*   Trolleme, hakaret içeren/küçümseyici yorumlar ve kişisel veya politik saldırılar
+*   Kamusal veya özel taciz
+*   Başkalarının fiziksel veya elektronik adresi gibi özel bilgilerini açık izin olmadan yayınlamak
+*   Profesyonel bir ortamda uygunsuz olarak kabul edilebilecek diğer davranışlar
 
-## Our Responsibilities
+## Sorumluluklarımız
 
-Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.
+Proje bakımcıları, kabul edilebilir davranış standartlarını netleştirmekten sorumludur ve herhangi bir kabul edilemez davranış örneğine yanıt olarak uygun ve adil düzeltici önlemleri almaları beklenir.
 
-## Scope
+## Kapsam
 
-This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community.
+Bu Davranış Kuralları, hem proje alanlarında hem de bir bireyin projeyi veya topluluğunu temsil ettiği kamusal alanlarda geçerlidir.
 
-## Enforcement
+## Uygulama
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
+İstismar edici, taciz edici veya başka türlü kabul edilemez davranış örnekleri proje ekibiyle iletişime geçilerek bildirilebilir. Tüm şikayetler incelenecek ve araştırılacak olup, duruma uygun ve gerekli görülen bir yanıtla sonuçlanacaktır.
 
-## Attribution
+## Atıf
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]
+Bu Davranış Kuralları, [Contributor Covenant][homepage]'ın 1.4 sürümünden uyarlanmıştır, [http://contributor-covenant.org/version/1/4][version] adresinde mevcuttur.
 
 [homepage]: http://contributor-covenant.org
 [version]: http://contributor-covenant.org/version/1/4/

@@ -1,47 +1,41 @@
-# Contributing to Stat4IT
+# Stat4IT'ye Katkıda Bulunmak
 
-First off, thanks for taking the time to contribute!
+Öncelikle, katkıda bulunmak için zaman ayırdığınız için teşekkürler!
 
-The following is a set of guidelines for contributing to Stat4IT. These are just guidelines, not rules. Use your best judgment, and feel free to propose changes to this document in a pull request.
+Aşağıdakiler, Stat4IT'ye katkıda bulunmak için bir dizi yönergedir. Bunlar sadece yönergelerdir, kurallar değildir. En iyi yargınızı kullanın ve bu belgede değişiklik önermekten çekinmeyin (pull request ile).
 
-## How Can I Contribute?
+## Nasıl Katkıda Bulunabilirim?
 
-### Reporting Bugs
+### Hata Bildirme (Reporting Bugs)
 
-This section guides you through submitting a bug report for Stat4IT. Following these guidelines helps maintainers and the community understand your report, reproduce the behavior, and find related reports.
+Bu bölüm, Stat4IT için bir hata raporu gönderme konusunda size rehberlik eder. Bu yönergeleri izlemek, bakımcıların ve topluluğun raporunuzu anlamasına, davranışı yeniden oluşturmasına ve ilgili raporları bulmasına yardımcı olur.
 
-- **Use a clear and descriptive title** for the issue to identify the problem.
-- **Describe the exact steps which reproduce the problem** in as much detail as possible.
-- **Provide specific examples** to demonstrate the steps.
+*   Sorunu tanımlamak için **açık ve açıklayıcı bir başlık kullanın**.
+*   Sorunu yeniden oluşturan **adımları tam olarak ve mümkün olduğunca ayrıntılı bir şekilde açıklayın**.
+*   Adımları göstermek için **belirli örnekler sağlayın**.
 
-### Suggesting Enhancements
+### İyileştirme Önerme (Suggesting Enhancements)
 
-This section guides you through submitting an enhancement suggestion for Stat4IT, including completely new features and minor improvements to existing functionality.
+Bu bölüm, tamamen yeni özellikler ve mevcut işlevsellik için küçük iyileştirmeler dahil olmak üzere Stat4IT için bir iyileştirme önerisi gönderme konusunda size rehberlik eder.
 
-- **Use a clear and descriptive title** for the issue to identify the suggestion.
-- **Provide a step-by-step description of the suggested enhancement** in as much detail as possible.
-- **Explain why this enhancement would be useful** to most Stat4IT users.
+*   Öneriyi tanımlamak için **açık ve açıklayıcı bir başlık kullanın**.
+*   Önerilen iyileştirmenin **adım adım açıklamasını** mümkün olduğunca ayrıntılı bir şekilde sağlayın.
+*   Bu iyileştirmenin çoğu Stat4IT kullanıcısı için **neden yararlı olacağını açıklayın**.
 
-## Styleguides
+## Stil Rehberleri
 
-### Git Commit Messages
+### Git Commit Mesajları
 
-- Use the present tense ("Add feature" not "Added feature")
-- Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
-- Limit the first line to 72 characters or less
-- Reference issues and pull requests liberally after the first line
+*   Şimdiki zaman kullanın ("Added feature" değil "Add feature" -> Türkçe: "Özellik eklendi" yerine "Özellik ekle" gibi emir kipi tercih edilir veya yapılan işi net açıklayın).
+*   Emir kipi kullanın.
+*   İlk satırı 72 karakter veya daha azla sınırlayın.
+*   İlk satırdan sonra sorunlara (issue) ve pull request'lere atıfta bulunun.
 
-### Documentation Style
+## Pull Request'ler
 
-- Use Markdown.
-- Keep it simple and clear.
-- Use code blocks for examples.
-
-## Pull Requests
-
-1. Fork the repo and create your branch from `main`.
-2. If you've added code that should be tested, add tests.
-3. If you've changed APIs, update the documentation.
-4. Ensure the test suite passes.
-5. Make sure your code lints.
-6. Issue that pull request!
+1. Repoyu fork'layın ve branch'inizi `main`den oluşturun.
+2. Test edilmesi gereken kod eklediyseniz, testler ekleyin.
+3. API'leri değiştirdiyseniz, belgeleri güncelleyin.
+4. Test paketinin geçtiğinden emin olun.
+5. Kodunuzun lint kurallarına uyduğundan emin olun.
+6. O Pull Request'i gönderin!
